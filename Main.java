@@ -1,26 +1,57 @@
-import java.util.Scanner;
+interface Vehicle {
+    void start(); // abstract method
 
-class Student {
-    String name;
-    int age;
-    int marks;
+    void stop(); // abstract method
 
-    void display() {
-        System.out.println("Name: " + name);
-        System.out.println("Age: " + age);
-        System.out.println("Marks: " + marks);
+    void fuelType(); // abstract method
+}
+
+// Implementing class
+class Car implements Vehicle {
+
+    public void start() {
+        System.out.println("Car starts with key");
+    }
+
+    public void stop() {
+        System.out.println("Car stops with brake");
+    }
+
+    public void fuelType() {
+        System.out.println("Car uses Petrol");
+    }
+}
+
+// Another implementing class
+class Bike implements Vehicle {
+
+    public void start() {
+        System.out.println("Bike starts with self-start");
+    }
+
+    public void stop() {
+        System.out.println("Bike stops with brake");
+    }
+
+    public void fuelType() {
+        System.out.println("Bike uses Petrol");
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        Student s1 = new Student(); // object creation
-        // //Assign the valuesṇ
-        s1.name = "SATYAM";
-        s1.age = 21;
-        s1.marks = 80;
 
-        // Display details
-        s1.display();
+        Vehicle v1 = new Car();
+        Vehicle v2 = new Bike();
+
+        v1.start();
+        v1.stop();
+        v1.fuelType();
+
+        System.out.println();
+
+        v2.start();
+        v2.stop();
+        v2.fuelType();
     }
 }
